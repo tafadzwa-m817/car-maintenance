@@ -1,0 +1,27 @@
+# Test profile: same in-memory H2 as dev, but with uploads and email kept out of
+# the way so a test run leaves nothing behind and never touches a real mailbox.
+app:
+  # Tests need deterministic demo credentials, and must not be held at the
+  # password-change gate that a real first sign-in goes through.
+  seed:
+    password: test-password-123
+    must-change-password: false
+  storage:
+    path: ./target/test-uploads
+  mail:
+    enabled: false
+  security:
+    max-failed-logins: 3
+    lockout-minutes: 15
+    # Tests hammer the auth endpoints deliberately, so the throttle is off.
+    rate-limit:
+      enabled: false
+  sms:
+    enabled: false
+  fiscal:
+    enabled: true
+    device-id: TEST-0001
+
+logging:
+  level:
+    org.springframework.security: WARN

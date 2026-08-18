@@ -1,0 +1,14 @@
+# Test profile: same in-memory H2 as dev, but with uploads and email kept out of
+# the way so a test run leaves nothing behind and never touches a real mailbox.
+app:
+  storage:
+    path: ./target/test-uploads
+  mail:
+    enabled: false
+  security:
+    max-failed-logins: 3
+    lockout-minutes: 15
+
+logging:
+  level:
+    org.springframework.security: WARN

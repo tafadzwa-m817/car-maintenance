@@ -1,0 +1,19 @@
+{
+  "name": "Car Maintenance System",
+  "short_name": "Workshop",
+  "description": "Work orders, job cards and inventory for the workshop floor.",
+  "start_url": "/mobile",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#1565c0",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
